@@ -289,12 +289,11 @@ const about: About = {
 };
 
 const blog: Blog = {
-  path: "/blog",
-  label: "Blog",
-  title: "Writing about design and tech...",
-  description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
+  path: "/labs",
+  label: "Labs",
+  title: "Astrastride Labs — Research & Development Studio",
+  description:
+    "Astrastride Labs is a research studio exploring high-performance distributed systems, microservices, Kafka-based event streaming, LangGraph, agentic AI, and quantitative backtesting.",
   // Contents list above posts and projects on phones (features.mobileToc)
   mobileToc: {
     title: "On this page",

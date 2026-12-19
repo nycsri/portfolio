@@ -15,7 +15,7 @@ const VISITOR_COOKIE = "vid";
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 const CONTENT: Record<ContentKind, { dir: string[]; path: string }> = {
-  blog: { dir: ["src", "app", "blog", "posts"], path: blog.path },
+  blog: { dir: ["src", "app", "labs", "posts"], path: blog.path },
   work: { dir: ["src", "app", "work", "projects"], path: work.path },
 };
 

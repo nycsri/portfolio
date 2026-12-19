@@ -1,13 +1,13 @@
 import { routes } from "@/resources";
 
-// Sections whose pages live under a prefix: /blog/my-post follows "/blog".
-const sections = ["/blog", "/work"] as const;
+// Sections whose pages live under a prefix: /labs/my-post follows "/labs".
+const sections = ["/labs", "/work"] as const;
 
 // Magic Portfolio's own pages. Each one calls notFound() on the server when it's switched off,
 // which sends a real 404 status.
-const checkedOnServer = ["/", "/about", "/work", "/blog", "/gallery"];
+const checkedOnServer = ["/", "/about", "/work", "/labs", "/gallery"];
 
-// "/blog/" and "/blog" are the same page. A background regeneration can report "/" as "/index".
+// "/labs/" and "/labs" are the same page. A background regeneration can report "/" as "/index".
 function normalize(pathname: string | null) {
   return !pathname || pathname === "/index" ? "/" : pathname.replace(/\/+$/, "") || "/";
 }

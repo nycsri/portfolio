@@ -1,0 +1,24 @@
+---
+title: "tradingAI: High-Performance Trading Engine"
+summary: "Design of a low-latency trading engine: ingress gateway, parallel signal processing, non-blocking risk checks and a stateful order manager."
+publishedAt: "2026-12-01"
+tag: "Financial Systems"
+---
+
+## Problem
+
+Standard retail trading platforms often suffer from "jitter" and "execution lag" because they are not designed for high-throughput, low-latency data processing. The design target for this research engine is to handle thousands of messages per second with deterministic latency.
+
+## Architecture
+
+- **Ingress Gateway:** A high-speed normalization layer for WebSockets and FIX protocols.
+- **Signal Processing:** A parallelized calculation engine that computes alpha signals across multiple assets simultaneously.
+- **Risk & Gatekeeper:** A non-blocking risk-management layer designed to run pre-trade checks within a sub-millisecond target.
+- **Order Manager:** A stateful execution engine that handles order life-cycles and state persistence.
+
+## Design Trade-offs
+
+- **Concurrency Model:** A thread-per-core approach for the Signal Engine maximizes L1/L2 cache hits, trading slightly higher complexity for lower tail latency.
+- **Persistence:** A specialized Time Series Database (TSDB) holds history, while a hot cache in memory serves active positions.
+
+**Tech Stack:** Java, Spring Boot, Netty, Kafka, TimescaleDB, Clickhouse.

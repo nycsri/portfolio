@@ -24,7 +24,7 @@ export async function generateMetadata() {
 // Topics with how many posts each has, most used first. Only the fields a post card needs are
 // sent to the browser, so the filter works without loading post bodies.
 function getTagFilterData() {
-  const posts: TagFilterPost[] = getSortedPosts(["src", "app", "blog", "posts"]).map((post) => ({
+  const posts: TagFilterPost[] = getSortedPosts(["src", "app", "labs", "posts"]).map((post) => ({
     slug: post.slug,
     metadata: {
       title: post.metadata.title,
@@ -45,7 +45,7 @@ function getTagFilterData() {
 }
 
 export default function Blog() {
-  if (!isRouteEnabled("/blog")) notFound();
+  if (!isRouteEnabled("/labs")) notFound();
   const filter = (features.tagFilter ?? true) ? getTagFilterData() : null;
   const listing = (
     <Column fillWidth flex={1} gap="40" s={{ gap: "24" }}>
@@ -70,7 +70,7 @@ export default function Blog() {
         image={`/api/og/generate?title=${encodeURIComponent(blog.title)}`}
         author={{
           name: person.name,
-          url: `${baseURL}/blog`,
+          url: `${baseURL}/labs`,
           image: `${baseURL}${person.avatar}`,
         }}
       />

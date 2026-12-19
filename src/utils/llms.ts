@@ -35,7 +35,7 @@ function isPublic(path: string) {
 
 const posts = () =>
   isPublic(blog.path)
-    ? getSortedPosts(["src", "app", "blog", "posts"]).filter((post) =>
+    ? getSortedPosts(["src", "app", "labs", "posts"]).filter((post) =>
         isPublic(`${blog.path}/${post.slug}`),
       )
     : [];

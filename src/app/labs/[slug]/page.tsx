@@ -20,7 +20,6 @@ import { formatDate } from "@/utils/formatDate";
 import { countWords, getPosts, readingTime } from "@/utils/utils";
 import { articleMetadata } from "@/utils/seo";
 import { ArticleSchema } from "@/components/seo";
-import { ViewCount } from "@/components/blog/ViewCount";
 import { canViewPath } from "@/utils/pageAccessServer";
 import { Metadata } from "next";
 import React from "react";
@@ -32,7 +31,6 @@ import { ResumeReading } from "@/components/blog/ResumeReading";
 import { QuoteShare } from "@/components/blog/QuoteShare";
 import { ProjectLinkCard } from "@/components/work/ProjectLinkCard";
 import { getProjectCover, getProjectsForPost } from "@/utils/projects";
-import { LikeButton } from "@/components/blog/LikeButton";
 
 // Only the slugs built below exist: anything else (a draft in production, a
 // mistyped URL) is a real 404 instead of a not-found page served with 200.
@@ -40,9 +38,9 @@ export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   // A section switched off in `routes` builds no pages; every slug returns 404.
-  if (!isRouteEnabled("/blog")) return [];
+  if (!isRouteEnabled("/labs")) return [];
 
-  const posts = getPosts(["src", "app", "blog", "posts"], { includeDrafts: true });
+  const posts = getPosts(["src", "app", "labs", "posts"], { includeDrafts: true });
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -58,7 +56,7 @@ export async function generateMetadata({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  const posts = getPosts(["src", "app", "blog", "posts"], { includeDrafts: true });
+  const posts = getPosts(["src", "app", "labs", "posts"], { includeDrafts: true });
   let post = posts.find((post) => post.slug === slugPath);
 
   if (!post) return {};
@@ -83,11 +81,11 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  let post = getPosts(["src", "app", "blog", "posts"], { includeDrafts: true }).find(
+  let post = getPosts(["src", "app", "labs", "posts"], { includeDrafts: true }).find(
     (post) => post.slug === slugPath,
   );
 
-  if (!post || !isRouteEnabled("/blog")) {
+  if (!post || !isRouteEnabled("/labs")) {
     notFound();
   }
 
@@ -113,7 +111,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
   // Projects that list this post under `related` in their front matter. They link to /work and
   // pair with "Related writing" on /blog, so both routes have to be on.
   const fromProjects =
-    (features.relatedWriting ?? true) && routes["/blog"] !== false && routes["/work"] !== false
+    (features.relatedWriting ?? true) && routes["/labs"] !== false && routes["/work"] !== false
       ? getProjectsForPost(post.slug)
       : [];
 
@@ -144,7 +142,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             {post.metadata.draft && (
               <Tag tone="warning" prefixIcon="eyeOff" label="Draft · only visible in development" />
             )}
-            <SmartLink href="/blog">
+            <SmartLink href="/labs">
               <Text textVariant="label-strong-m">Blog</Text>
             </SmartLink>
             <Row gap="8" wrap center marginBottom="12">
@@ -167,7 +165,6 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
                   </Text>
                 </>
               )}
-              <ViewCount slug={post.slug} />
             </Row>
             <Heading textVariant="display-strong-m">{post.metadata.title}</Heading>
             {post.metadata.subtitle && (
@@ -207,7 +204,6 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             <CustomMDX source={post.content} />
           </Column>
 
-          <LikeButton slug={post.slug} fillWidth />
 
           <ShareSection title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
           {(features.quoteShare ?? true) && (

@@ -24,8 +24,8 @@ const keywordsOf = (metadata: { subtitle?: string; summary: string; tag?: string
  * left out.
  */
 export function buildSearchIndex(): SearchEntry[] {
-  const posts: SearchEntry[] = routes["/blog"]
-    ? getSortedPosts(["src", "app", "blog", "posts"]).map((post) => ({
+  const posts: SearchEntry[] = routes["/labs"]
+    ? getSortedPosts(["src", "app", "labs", "posts"]).map((post) => ({
         id: `post:${post.slug}`,
         kind: "post",
         title: post.metadata.title,

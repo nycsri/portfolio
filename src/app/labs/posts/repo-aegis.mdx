@@ -1,0 +1,24 @@
+---
+title: "RepoAegis: Agentic Codebase Auditing"
+summary: "Parallel multi-agent codebase audits with regression safeguards, scope controls and human-in-the-loop gates."
+publishedAt: "2026-12-01"
+tag: "Agentic AI"
+---
+
+## Engineering Challenge
+
+Standard code review processes often fail to capture cross-agent risks or identify systemic regressions in complex software ecosystems. For an AI research lab, the challenge is to create an audit system that can analyze entire codebases for security, logic flaws, and architectural alignment using multiple specialized LLMs simultaneously.
+
+## Architecture
+
+- **Multi-Agent Logic:** Built on LangGraph to manage complex, multi-turn agentic workflows and cyclic graph logic.
+- **Parallel Review System:** Unlike sequential reviews, RepoAegis shards the codebase into logical modules and dispatches them to agents in parallel, intended to reduce audit time for large repos.
+- **Regression Safeguards:** Implements a validation layer that checks proposed changes against a "Ground Truth" of previous stable commits to prevent regressions.
+- **Scope Controls:** Enforces strict boundaries on agent behavior, ensuring that the "Auditor" agents stay within the bounds of the audit and do not attempt unauthorized code generation.
+
+## Design Trade-offs
+
+- **Autonomy vs. Safety:** A "Human-in-the-loop" (HITL) gating system guards high-risk architectural changes. While this limits full autonomy, it is a non-negotiable requirement for a system performing production-grade audits.
+- **Complexity vs. Utility:** Choosing a cross-agent model over a single "Super-Model" increases architectural complexity but gains model-specific strengths (e.g., one model's superior logic over another's better coding style).
+
+**Tech Stack:** Python, LangGraph, Docker, Claude API, Codex API.

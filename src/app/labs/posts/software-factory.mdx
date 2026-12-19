@@ -1,0 +1,24 @@
+---
+title: "SoftwareFactory: Standardized Production Scaffolding"
+summary: "A Python engine that generates Docker-native project structure, environment schemas and Terraform plans to stop configuration drift."
+publishedAt: "2026-12-01"
+tag: "Systems Engineering"
+---
+
+## Problem
+
+In multi-project environments, manual setup of CI/CD, Docker containers, and environment variables leads to configuration drift and "works on my machine" failures.
+
+## Architecture
+
+- **Orchestration:** Python-based engine to generate project structure, `.env` schemas, and `Dockerfile` templates.
+- **Containerization:** Every project is Docker-native by default.
+- **IaC:** Configured to generate Terraform plans for standard cloud primitives.
+- **Templates:** Modular designs for (1) Async Workers, (2) REST APIs, and (3) Data Pipelines.
+
+## Trade-offs
+
+- **Abstraction vs. Flexibility:** Chosen modularity over hard-coding to support Java, Python, and TypeScript without duplicating factory logic.
+- **Standardization:** Enforcing strict directory structures at initialization reduces long-term maintenance debt at the cost of initial setup time.
+
+**Tech Stack:** Python, Docker, Kubernetes, Terraform, Git, CI/CD.

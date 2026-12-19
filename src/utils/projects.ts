@@ -1,7 +1,7 @@
 import { getPosts, getSortedPosts } from "@/utils/utils";
 
 const PROJECTS_DIR = ["src", "app", "work", "projects"];
-const POSTS_DIR = ["src", "app", "blog", "posts"];
+const POSTS_DIR = ["src", "app", "labs", "posts"];
 
 const VIDEO = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i;
 

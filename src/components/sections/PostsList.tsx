@@ -8,18 +8,18 @@ interface PostsListProps {
 }
 
 export function PostsList({ range }: PostsListProps) {
-  const posts = getSortedPosts(["src", "app", "blog", "posts"], range);
+  const posts = getSortedPosts(["src", "app", "labs", "posts"], range);
   if (posts.length === 0) return null;
 
   return (
     <Column fillWidth gap="16">
-      <SectionHeader title="Writing" link={{ href: "/blog", label: "All posts" }} />
+      <SectionHeader title="Writing" link={{ href: "/labs", label: "All posts" }} />
       <Column fillWidth as="ul">
         {posts.map((post, index) => (
           <Column as="li" key={post.slug} fillWidth>
             {index > 0 && <Line />}
             <Card
-              href={`/blog/${post.slug}`}
+              href={`/labs/${post.slug}`}
               fillWidth
               direction="row"
               vertical="center"

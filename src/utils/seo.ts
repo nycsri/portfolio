@@ -15,7 +15,7 @@ export const ids = {
 /** Who publishes the site: the person, or an organization when `schema.type` is "Organization". */
 export const publisherId = schema.type === "Organization" ? ids.organization : ids.person;
 
-/** `/blog/post` becomes `https://site/blog/post`; absolute URLs pass through. */
+/** `/labs/post` becomes `https://site/labs/post`; absolute URLs pass through. */
 export function absoluteUrl(path: string) {
   if (/^https?:\/\//.test(path)) return path;
   return `${baseURL}${path.startsWith("/") ? path : `/${path}`}`;

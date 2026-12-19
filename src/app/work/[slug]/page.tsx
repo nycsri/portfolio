@@ -21,7 +21,6 @@ import {
 } from "@once-ui-system/core";
 import { baseURL, features, person, work, routes } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
-import { ViewCount } from "@/components/blog/ViewCount";
 import { ScrollToHash, CustomMDX } from "@/components";
 import { Metadata } from "next";
 import { Projects } from "@/components/work/Projects";
@@ -34,7 +33,6 @@ import { articleMetadata } from "@/utils/seo";
 import Post from "@/components/blog/Post";
 import { ProjectLinkCard } from "@/components/work/ProjectLinkCard";
 import { getProjectCover, getProjectNeighbours, getRelatedPosts } from "@/utils/projects";
-import { LikeButton } from "@/components/blog/LikeButton";
 
 // Only the slugs built below exist: anything else (a draft in production, a
 // mistyped URL) is a real 404 instead of a not-found page served with 200.
@@ -111,7 +109,7 @@ export default async function Project({
   const sidebar = features.projectToc ?? true;
   // Related posts link into /blog, previous/next into /work: each hides with its route.
   const relatedPosts =
-    (features.relatedWriting ?? true) && routes["/blog"] !== false
+    (features.relatedWriting ?? true) && routes["/labs"] !== false
       ? getRelatedPosts(post.metadata.related)
       : [];
   const { previous, next } =
@@ -152,7 +150,6 @@ export default async function Project({
               <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
               </Text>
-              <ViewCount slug={post.slug} kind="work" />
             </Row>
             <Heading textVariant="display-strong-m">{post.metadata.title}</Heading>
           </Column>
@@ -186,7 +183,6 @@ export default async function Project({
           <Column style={{ margin: "auto" }} as="article" maxWidth="xs" data-post-body>
             <CustomMDX source={post.content} />
           </Column>
-          <LikeButton slug={post.slug} kind="work" fillWidth />
           {(features.quoteShare ?? true) && (
             <QuoteShare title={post.metadata.title} url={`${baseURL}${work.path}/${post.slug}`} />
           )}

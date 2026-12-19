@@ -49,7 +49,7 @@ function Section({ section }: { section: HomeSection }) {
 // public (switched off or behind a password).
 function linksToEnabledRoute(section: HomeSection) {
   if (section.type === "work") return isRouteEnabled("/work");
-  if (section.type === "posts") return isRouteEnabled("/blog");
+  if (section.type === "posts") return isRouteEnabled("/labs");
   if (section.type === "gallery") return galleryIsPublic();
   return true;
 }

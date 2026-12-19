@@ -18,8 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Posts and projects of a switched-off section return 404, so they stay out.
   // Password-protected pages stay out too: crawlers can't read them, and their URLs name them.
   const isPublic = (path: string) => !isProtectedPath(path, protectedRoutes);
-  const posts = isRouteEnabled("/blog")
-    ? getPosts(["src", "app", "blog", "posts"]).filter((post) => isPublic(`/blog/${post.slug}`))
+  const posts = isRouteEnabled("/labs")
+    ? getPosts(["src", "app", "labs", "posts"]).filter((post) => isPublic(`/labs/${post.slug}`))
     : [];
   const projects = isRouteEnabled("/work")
     ? getPosts(["src", "app", "work", "projects"]).filter((project) =>
@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     : [];
 
   const blogs = posts.map((post) => ({
-    url: `${baseURL}/blog/${post.slug}`,
+    url: `${baseURL}/labs/${post.slug}`,
     lastModified: modified(post),
   }));
 
@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // (about, gallery) get no date rather than the build date.
   const sectionDates: Record<string, string | undefined> = {
     "/": newest([...posts, ...projects].map(modified)),
-    "/blog": newest(posts.map(modified)),
+    "/labs": newest(posts.map(modified)),
     "/work": newest(projects.map(modified)),
   };
 

@@ -9,7 +9,7 @@ interface PostsFeaturedProps {
 }
 
 export function PostsFeatured({ range = [1, 4] }: PostsFeaturedProps) {
-  const [featured, ...rest] = getSortedPosts(["src", "app", "blog", "posts"], range);
+  const [featured, ...rest] = getSortedPosts(["src", "app", "labs", "posts"], range);
   if (!featured) return null;
   const cover = featured.metadata.image;
 
@@ -18,7 +18,7 @@ export function PostsFeatured({ range = [1, 4] }: PostsFeaturedProps) {
       <SectionHeader
         title={home.featuredPosts?.title ?? "Writing"}
         link={
-          routes["/blog"]
+          routes["/labs"]
             ? { href: blog.path, label: home.featuredPosts?.linkLabel ?? "All posts" }
             : undefined
         }

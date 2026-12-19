@@ -24,8 +24,8 @@ const routes: RoutesConfig = {
   "/": true,
   "/about": true,
   "/work": true,
-  "/blog": true,
-  "/gallery": true,
+  "/labs": true,
+  "/gallery": false,
 };
 
 const display: DisplayConfig = {
@@ -42,9 +42,7 @@ const display: DisplayConfig = {
 
 // Enable password protection on selected routes
 // Set password in the .env file, refer to .env.example
-const protectedRoutes: ProtectedRoutesConfig = {
-  "/work/automate-design-handovers-with-a-figma-to-code-pipeline": true,
-};
+const protectedRoutes: ProtectedRoutesConfig = {};
 
 // The look of the whole site: classic | editorial | swiss | aurora | terminal
 // Each one sets colors, fonts, background and home page layout (see aesthetics.ts).
@@ -173,10 +171,10 @@ const socialSharing: SocialSharingConfig = {
 // are never included.
 const seo: SeoConfig = {
   // /sitemap-images.xml lists your gallery photos for image search, and robots.txt points to it
-  imageSitemap: true,
+  imageSitemap: false,
   // Structured data on /gallery: each photo with its size, your name as creator and credit,
   // and a copyright notice (gallery.copyrightNotice in content.tsx)
-  galleryStructuredData: true,
+  galleryStructuredData: false,
   // /llms.txt is a plain-text guide to your site for AI assistants. fullText adds
   // /llms-full.txt with the full text of every project and post. Set either to false to 404 it.
   llmsTxt: {

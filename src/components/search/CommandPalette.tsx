@@ -50,7 +50,7 @@ const pages: { href: keyof typeof routes; label: string; description: string; ic
   { href: "/", label: home.label, description: home.description, icon: "home" },
   { href: "/about", label: about.label, description: about.description, icon: "person" },
   { href: "/work", label: work.label, description: work.description, icon: "grid" },
-  { href: "/blog", label: blog.label, description: blog.description, icon: "book" },
+  { href: "/labs", label: blog.label, description: blog.description, icon: "book" },
   { href: "/gallery", label: gallery.label, description: gallery.description, icon: "gallery" },
 ];
 
@@ -131,7 +131,7 @@ export function CommandPalette({ entries }: CommandPaletteProps) {
         },
       });
     }
-    if (routes["/blog"]) {
+    if (routes["/labs"]) {
       actions.push({
         id: "action:rss",
         name: labels.rss,

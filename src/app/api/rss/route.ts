@@ -9,12 +9,12 @@ export const dynamic = "force-static";
 
 export async function GET() {
   // No feed while the blog is switched off in `routes`.
-  if (!isRouteEnabled("/blog") || isProtectedPath(blog.path, protectedRoutes)) {
+  if (!isRouteEnabled("/labs") || isProtectedPath(blog.path, protectedRoutes)) {
     return new NextResponse("Not found", { status: 404 });
   }
 
   // Password-protected posts stay out: their titles and summaries are part of what is locked.
-  const posts = getPosts(["src", "app", "blog", "posts"]).filter(
+  const posts = getPosts(["src", "app", "labs", "posts"]).filter(
     (post) => !isProtectedPath(`${blog.path}/${post.slug}`, protectedRoutes),
   );
 
@@ -28,7 +28,7 @@ export async function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${blog.title}</title>
-    <link>${baseURL}/blog</link>
+    <link>${baseURL}/labs</link>
     <description>${blog.description}</description>
     <language>${person.locale ?? "en"}</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
@@ -38,15 +38,15 @@ export async function GET() {
     <image>
       <url>${baseURL}${person.avatar || "/images/avatar.jpg"}</url>
       <title>${blog.title}</title>
-      <link>${baseURL}/blog</link>
+      <link>${baseURL}/labs</link>
     </image>
     ${sortedPosts
       .map(
         (post) => `
     <item>
       <title>${post.metadata.title}</title>
-      <link>${baseURL}/blog/${post.slug}</link>
-      <guid>${baseURL}/blog/${post.slug}</guid>
+      <link>${baseURL}/labs/${post.slug}</link>
+      <guid>${baseURL}/labs/${post.slug}</guid>
       <pubDate>${new Date(post.metadata.publishedAt).toUTCString()}</pubDate>
       <description><![CDATA[${post.metadata.summary}]]></description>
       ${post.metadata.image ? `<enclosure url="${baseURL}${post.metadata.image}" type="image/jpeg" />` : ""}
