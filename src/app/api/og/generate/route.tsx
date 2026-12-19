@@ -1,5 +1,11 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { person } from "@/resources";
 import { ImageResponse } from "next/og";
-import { baseURL, person } from "@/resources";
+
+// @vercel/og refuses image URLs on private hosts, so the avatar is inlined from disk;
+// next.config.mjs traces this file into the function bundle.
+const AVATAR = join(process.cwd(), "public", "images", "avatar.png");
 
 export const runtime = "nodejs";
 
@@ -21,6 +27,8 @@ export async function GET(request: Request) {
 
     throw new Error("failed to load font data");
   }
+
+  const avatarSrc = `data:image/png;base64,${(await readFile(AVATAR)).toString("base64")}`;
 
   return new ImageResponse(
     <div
@@ -63,7 +71,7 @@ export async function GET(request: Request) {
           }}
         >
           <img
-            src={baseURL + person.avatar}
+            src={avatarSrc}
             style={{
               width: "12rem",
               height: "12rem",

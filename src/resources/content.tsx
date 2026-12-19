@@ -12,6 +12,7 @@ import type {
   Work,
 } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
+import Link from "next/link";
 
 const person: Person = {
   firstName: "Sri",
@@ -142,7 +143,7 @@ const about: About = {
     display: true,
     title: "Introduction",
     description: (
-      <>
+      <span>
         Senior Software Engineer and Architect based in Livingston, NJ, with 16+ years of financial
         services experience at Goldman Sachs and JPMorgan Chase. Hands-on technical leader
         specializing in distributed systems, event-driven architecture, high-throughput
@@ -150,8 +151,10 @@ const about: About = {
         standards, mentored engineers, and improved production reliability for trading and portfolio
         platforms. Experienced in Java, Scala, Python, Spring Boot, and Apache Kafka, with
         independent projects in LLM applications, multi-agent orchestration, and generative AI
-        workflows.
-      </>
+        workflows. Two of them are written up in Astrastride Labs:{" "}
+        <Link href="/labs/framelody">FrameLody</Link> and{" "}
+        <Link href="/labs/repo-aegis">RepoAegis</Link>.
+      </span>
     ),
   },
   work: {

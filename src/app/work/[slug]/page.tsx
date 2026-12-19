@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { isRouteEnabled } from "@/utils/routes";
 import "katex/dist/katex.min.css";
 import { getPosts } from "@/utils/utils";
-import { canViewPath } from "@/utils/pageAccessServer";
 import {
   AvatarGroup,
   Button,
@@ -92,11 +91,6 @@ export default async function Project({
 
   if (!post || !isRouteEnabled("/work")) {
     notFound();
-  }
-
-  // Password-protected: render nothing without access (RouteGuard shows the form).
-  if (!(await canViewPath(`${work.path}/${post.slug}`))) {
-    return null;
   }
 
   const avatars =

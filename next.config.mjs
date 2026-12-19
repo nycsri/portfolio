@@ -9,6 +9,9 @@ const withMDX = mdx({
 const nextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   transpilePackages: ["next-mdx-remote"],
+  outputFileTracingIncludes: {
+    "/api/og/generate": ["./public/images/avatar.png"],
+  },
   images: {
     remotePatterns: [
       {

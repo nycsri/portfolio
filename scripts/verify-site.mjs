@@ -8,6 +8,13 @@ const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const PHONE = /(?<![\d-])\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}(?![\d-])/;
 // A share link ("mailto:?subject=…") has no recipient and is allowed; an address is not.
 const MAILTO_WITH_RECIPIENT = /mailto:[^?"'\s<>]/i;
+const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}/i;
+// public/ ships to every visitor: only these files may be in it.
+const PUBLIC_ALLOW = new Set([
+  "public/images/avatar.png",
+  "public/resume/Srikanth_Subramanian_Resume.pdf",
+]);
+const LABS_CROSS_LINKS = ["/labs/framelody", "/labs/repo-aegis"];
 const TEMPLATE_MARKERS = [
   "selene",
   "example@gmail.com",
@@ -49,12 +56,12 @@ function slugs(dir) {
     : [];
 }
 
-function walk(dir, out = []) {
+function walk(dir, out = [], exts = TEXT_EXT) {
   if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir)) {
-    const full = join(dir, name);
-    if (statSync(full).isDirectory()) walk(full, out);
-    else if (TEXT_EXT.has(extname(name))) out.push(full);
+    const full = join(dir, name).replace(/\\/g, "/");
+    if (statSync(full).isDirectory()) walk(full, out, exts);
+    else if (!exts || exts.has(extname(name))) out.push(full);
   }
   return out;
 }
@@ -63,6 +70,7 @@ function scanText(label, text) {
   const phone = text.match(PHONE);
   if (phone) fail(`phone-like number in ${label}: "${phone[0].replace(/\d(?=\d{2})/g, "•")}"`);
   if (MAILTO_WITH_RECIPIENT.test(text)) fail(`mailto link with an address in ${label}`);
+  if (EMAIL.test(text)) fail(`email address in ${label}`);
   const lower = text.toLowerCase();
   for (const marker of TEMPLATE_MARKERS)
     if (lower.includes(marker)) fail(`template leftover "${marker}" in ${label}`);
@@ -71,8 +79,9 @@ function scanText(label, text) {
 async function get(url) {
   try {
     const res = await fetch(url, { redirect: "manual" });
-    const isText = /text|xml|json|javascript/.test(res.headers.get("content-type") ?? "");
-    return { status: res.status, text: isText ? await res.text() : "" };
+    const type = res.headers.get("content-type") ?? "";
+    const isText = /text|xml|json|javascript/.test(type);
+    return { status: res.status, type, text: isText ? await res.text() : "" };
   } catch (error) {
     return { status: 0, text: "", error: String(error) };
   }
@@ -107,7 +116,23 @@ const MUST_404 = [
   "/api/views/x",
   "/api/authenticate",
   "/api/check-auth",
+  "/locked",
 ];
+
+for (const file of walk("public", [], null))
+  if (!PUBLIC_ALLOW.has(file)) fail(`unexpected file shipped from public/: ${file}`);
+
+// Built pages, as Next will serve them (spec §8: scan .next output too).
+for (const file of walk(
+  ".next/server/app",
+  [],
+  new Set([".html", ".rsc", ".body", ".txt", ".xml"]),
+))
+  scanText(file, readFileSync(file, "utf8"));
+
+const og = await get(`${base}/api/og/generate?title=test`);
+if (og.status !== 200 || !og.type.startsWith("image/png"))
+  fail(`OG image route returned ${og.status} ${og.type || og.error || ""}`);
 
 for (const file of [
   ...walk("src/resources"),
@@ -136,6 +161,15 @@ for (const path of MUST_200) {
   if (path === "/" && !text.includes(ATTRIBUTION))
     fail("Once UI attribution link missing from footer");
   if (path === "/" && !text.includes(LICENCE)) fail("CC BY-NC licence link missing from footer");
+  if (path === "/") {
+    const resume = text.indexOf('href="/resume/');
+    const firstListedWork = text.indexOf('href="/work/driver-dashboard"');
+    if (resume < 0 || firstListedWork < 0 || resume > firstListedWork)
+      fail("home: résumé/LinkedIn/GitHub actions are not above the featured work list");
+  }
+  if (path === "/about")
+    for (const link of LABS_CROSS_LINKS)
+      if (!text.includes(`href="${link}"`)) fail(`/about does not link to ${link}`);
 }
 
 for (const path of MUST_404) {

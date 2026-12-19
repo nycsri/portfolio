@@ -20,7 +20,6 @@ import { formatDate } from "@/utils/formatDate";
 import { countWords, getPosts, readingTime } from "@/utils/utils";
 import { articleMetadata } from "@/utils/seo";
 import { ArticleSchema } from "@/components/seo";
-import { canViewPath } from "@/utils/pageAccessServer";
 import { Metadata } from "next";
 import React from "react";
 import { Posts } from "@/components/blog/Posts";
@@ -87,11 +86,6 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
 
   if (!post || !isRouteEnabled("/labs")) {
     notFound();
-  }
-
-  // Password-protected: render nothing without access (RouteGuard shows the form).
-  if (!(await canViewPath(`${blog.path}/${post.slug}`))) {
-    return null;
   }
 
   const avatars =
@@ -203,7 +197,6 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           <Column as="article" maxWidth="s" data-post-body>
             <CustomMDX source={post.content} />
           </Column>
-
 
           <ShareSection title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
           {(features.quoteShare ?? true) && (

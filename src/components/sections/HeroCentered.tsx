@@ -1,7 +1,8 @@
-import { Avatar, Button, Column, Heading, Row, Tag, Text } from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
 import { about, home, person } from "@/resources";
 import { isRouteEnabled } from "@/utils/routes";
+import { Avatar, Button, Column, Heading, Row, Tag, Text } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
+import { getContactLinks } from "./ContactStrip";
 
 export function HeroCentered() {
   return (
@@ -39,31 +40,46 @@ export function HeroCentered() {
             {home.subline}
           </Text>
         </RevealFx>
-        {isRouteEnabled(about.path) && (
-          <RevealFx paddingTop="12" delay={400} horizontal="center" paddingLeft="12">
-            <Button
-              data-border="rounded"
-              href={about.path}
-              variant="secondary"
-              size="m"
-              weight="default"
-              arrowIcon
-            >
-              <Row gap="8" vertical="center" paddingRight="4">
-                {about.avatar.display && (
-                  <Avatar
-                    marginRight="8"
-                    style={{ marginLeft: "-0.75rem" }}
-                    src={person.avatar}
-                    size="m"
-                    aria-hidden
-                  />
-                )}
-                {about.title}
-              </Row>
-            </Button>
-          </RevealFx>
-        )}
+        <RevealFx paddingTop="12" delay={400} horizontal="center">
+          <Row gap="12" wrap horizontal="center">
+            {getContactLinks().map((item, index) => (
+              <Button
+                key={item.name}
+                href={item.link}
+                prefixIcon={item.icon}
+                variant={index === 0 ? "primary" : "secondary"}
+                size="m"
+                weight="default"
+                data-border="rounded"
+              >
+                {item.name}
+              </Button>
+            ))}
+            {isRouteEnabled(about.path) && (
+              <Button
+                data-border="rounded"
+                href={about.path}
+                variant="secondary"
+                size="m"
+                weight="default"
+                arrowIcon
+              >
+                <Row gap="8" vertical="center" paddingRight="4">
+                  {about.avatar.display && (
+                    <Avatar
+                      marginRight="8"
+                      style={{ marginLeft: "-0.75rem" }}
+                      src={person.avatar}
+                      size="m"
+                      aria-hidden
+                    />
+                  )}
+                  {about.title}
+                </Row>
+              </Button>
+            )}
+          </Row>
+        </RevealFx>
       </Column>
     </Column>
   );

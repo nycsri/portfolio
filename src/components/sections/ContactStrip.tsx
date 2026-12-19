@@ -1,14 +1,17 @@
 import { about, home, person, social } from "@/resources";
 import { Avatar, Button, Column, Heading, Row, Text } from "@once-ui-system/core";
 
+export function getContactLinks() {
+  const names = home.contact?.links ?? [];
+  return names.length > 0
+    ? names.flatMap((name) => social.filter((item) => item.name === name && item.link))
+    : social.filter((item) => item.essential && item.link);
+}
+
 export function ContactStrip() {
   if (!home.contact) return null;
 
-  const names = home.contact.links ?? [];
-  const links =
-    names.length > 0
-      ? names.flatMap((name) => social.filter((item) => item.name === name && item.link))
-      : social.filter((item) => item.essential && item.link);
+  const links = getContactLinks();
 
   return (
     <Column
