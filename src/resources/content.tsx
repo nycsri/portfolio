@@ -2,22 +2,23 @@ import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
-  firstName: "Selene",
-  lastName: "Yu",
-  name: `Selene Yu`,
-  role: "Design Engineer",
-  avatar: "/images/avatar.jpg",
-  email: "example@gmail.com",
-  location: "Asia/Jakarta", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Bahasa"], // optional: Leave the array empty if you don't want to display languages
-  locale: "en", // BCP 47 language tag for the HTML lang attribute, e.g., 'en', 'ja', 'zh-TW'
+  firstName: "Sri",
+  lastName: "Subramanian",
+  name: "Sri Subramanian",
+  role: "Senior Software Engineer / Software Architect",
+  avatar: "/images/avatar.png",
+  email: "",
+  location: "America/New_York",
+  languages: [],
+  locale: "en",
 };
 
 const newsletter: Newsletter = {
-  display: true,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  description: <>My weekly newsletter about creativity and engineering</>,
+  display: false,
+  title: <>Newsletter</>,
+  description: <>Not offered.</>,
 };
+
 
 // The floating button that scrolls back up (features.backToTop in once-ui.config.ts)
 const backToTop: BackToTop = {
@@ -42,45 +43,29 @@ const search: Search = {
 };
 
 const social: Social = [
-  // Links are automatically displayed.
-  // Import new icons in /once-ui/icons.ts
-  // Set essentials: true for links you want to show on the about page
   {
-    name: "GitHub",
-    icon: "github",
-    link: "https://github.com/once-ui-system",
+    name: "Résumé",
+    icon: "document",
+    link: "/resume/Srikanth_Subramanian_Resume.pdf",
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/company/once-ui/",
+    link: "https://www.linkedin.com/in/sriksubramanian",
     essential: true,
   },
   {
-    name: "Instagram",
-    icon: "instagram",
-    link: "https://www.instagram.com/once_ui/",
-    essential: false,
-  },
-  {
-    name: "Threads",
-    icon: "threads",
-    link: "https://www.threads.com/@once_ui",
-    essential: true,
-  },
-  {
-    name: "Email",
-    icon: "email",
-    link: `mailto:${person.email}`,
+    name: "GitHub",
+    icon: "github",
+    link: "https://github.com/nycsri",
     essential: true,
   },
 ];
 
 const footer: Footer = {
-  variant: "minimal", // minimal | columns
-  // The columns footer lists your enabled pages and social links. These apply to it only:
-  localTime: true,
+  variant: "minimal",
+  localTime: false,
   pages: { display: true, title: "Pages" },
   connect: { display: true, title: "Connect" },
   columns: [],
@@ -88,55 +73,41 @@ const footer: Footer = {
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: "/api/og/generate?title=Sri%20Subramanian",
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  title: `${person.name} — ${person.role}`,
+  description:
+    "Senior software engineer and architect with 16+ years in financial services at Goldman Sachs and JPMorgan Chase: distributed systems, event-driven architecture and platform modernization.",
+  headline: <>Senior Software Engineer & Architect</>,
   featured: {
     display: true,
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">Once UI</strong>{" "}
+        <strong className="ml-4">ChainSight</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
           Featured work
         </Text>
       </Row>
     ),
-    href: "/work/building-once-ui-a-customizable-design-system",
+    href: "/work/chainsight",
   },
   subline: (
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} at{" "}
-      <Text as="span" className="font-xl" weight="strong">
-        ONCE UI
-      </Text>
-      , where I craft intuitive user experiences. After hours, I build my own projects.
+      I'm {person.firstName}, a software engineer and architect with 16+ years of financial
+      services experience at Goldman Sachs and JPMorgan Chase. I build distributed systems,
+      event-driven architecture and high-throughput microservices, and independent projects in
+      LLM applications, multi-agent orchestration and generative AI workflows.
     </>
   ),
-  availability: "Open to new projects",
-  ticker: [
-    "Design systems",
-    "Interface design",
-    "Prototyping",
-    "Front-end engineering",
-    "Motion",
-    "Developer experience",
-  ],
   contact: {
-    title: "Have a project in mind?",
-    description: "I'm open to new collaborations. Say hi and tell me what you're building.",
-    links: ["Email", "LinkedIn", "GitHub"],
-  },
-  // Headings of the gallery and featured posts sections
-  galleryMarquee: {
-    title: "Gallery",
-    linkLabel: "All photos",
+    title: "Get in touch",
+    description: "Download my résumé, or find me on LinkedIn and GitHub.",
+    links: ["Résumé", "LinkedIn", "GitHub"],
   },
   featuredPosts: {
-    title: "Writing",
-    linkLabel: "All posts",
+    title: "Astrastride Labs",
+    linkLabel: "All Labs notes",
   },
 };
 
@@ -144,146 +115,96 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `${person.name}, ${person.role} based in Livingston, NJ`,
   tableOfContent: {
     display: true,
     subItems: false,
   },
   avatar: {
-    display: true,
+    display: false,
   },
   calendar: {
-    display: true,
-    link: "https://cal.com",
+    display: false,
+    link: "",
   },
   intro: {
     display: true,
     title: "Introduction",
     description: (
       <>
-        {person.firstName} is a {person.location.split("/")[1]?.replace("_", " ")}-based{" "}
-        {person.role.toLowerCase()} with a passion for transforming complex challenges into simple,
-        elegant design solutions. Their work spans digital interfaces, interactive experiences, and
-        the convergence of design and technology.
+        Senior Software Engineer and Architect based in Livingston, NJ, with 16+ years of financial
+        services experience at Goldman Sachs and JPMorgan Chase. Hands-on technical leader
+        specializing in distributed systems, event-driven architecture, high-throughput
+        microservices, low-latency processing, and platform modernization. Established engineering
+        standards, mentored engineers, and improved production reliability for trading and
+        portfolio platforms. Experienced in Java, Scala, Python, Spring Boot, and Apache Kafka, with
+        independent projects in LLM applications, multi-agent orchestration, and generative AI
+        workflows.
       </>
     ),
   },
   work: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Work Experience",
     experiences: [
       {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
-        achievements: [
-          <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user
-            engagement and 30% faster load times.
-          </>,
-          <>
-            Spearheaded the integration of AI tools into design workflows, enabling designers to
-            iterate 50% faster.
-          </>,
-        ],
-        images: [
-          // optional: leave the array empty if you don't want to display images
-          {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
-            width: 16,
-            height: 9,
-          },
-        ],
+        company: "Arccogni",
+        timeframe: "November 2026 - Present",
+        role: "Principal Software Engineer",
+        achievements: [],
+        images: [],
       },
       {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
+        company: "Goldman Sachs",
+        timeframe: "November 2015 - October 2026",
+        role: "Senior Software Engineer",
         achievements: [
-          <>
-            Developed a design system that unified the brand across multiple platforms, improving
-            design consistency by 40%.
-          </>,
-          <>
-            Led a cross-functional team to launch a new product line, contributing to a 15% increase
-            in overall company revenue.
-          </>,
+          <>Led architectural modernization of a proprietary portfolio and lending platform into domain-aligned microservices, improving fault isolation and unifying fragmented systems.</>,
+          <>Engineered a high-throughput trade ingestion service in Java and Python, parallelizing validation and enrichment through low-latency service communication to reduce tail latency by approximately 30% under peak load.</>,
+          <>Provided technical leadership across system design, code reviews, release management, and SDLC governance; mentored engineers and established test-driven development (TDD) and contract testing as department standards.</>,
+          <>Engineered event-driven microservices using Java, Scala, Spring Boot, Kafka, MongoDB, and Angular for Private Credit trading, portfolio management, valuation, and reporting.</>,
+          <>Developed near-real-time Kafka streaming pipelines with schema validation and deduplication to enforce data quality and meet audit requirements.</>,
+          <>Developed a consolidated trading and portfolio monitoring platform integrating positions, valuations, P&L, holdings, and investment activity across multiple sources for portfolio managers.</>,
+          <>Improved production reliability through observability tooling, distributed tracing, and metrics, reducing mean time to resolution (MTTR) for production incidents.</>,
+          <>Designed resilient REST APIs and integrations for real-time and batch data exchange across trading and enterprise platforms.</>,
+          <>Standardized CI/CD and containerization using Kubernetes, Docker, and Terraform with strict auditability for regulatory frameworks.</>,
+        ],
+        images: [],
+      },
+      {
+        company: "JPMorgan Chase",
+        timeframe: "August 2010 - October 2015",
+        role: "Software Engineer",
+        achievements: [
+          <>Took end-to-end technical ownership of a widely used middle- and back-office application, driving enhancements, production support, and modernization.</>,
+          <>Developed Java and Spring backend services, high-performance REST APIs, and stream-processing components for risk management and regulatory reporting platforms.</>,
+          <>Designed database schemas and indexes and optimized SQL across PostgreSQL and SQL Server for latency-sensitive trading and reporting workflows.</>,
+          <>Built automated unit, integration, and end-to-end tests with JUnit, Mockito, Jest, Cucumber, and Cypress; contributed to Jenkins CI/CD automation.</>,
         ],
         images: [],
       },
     ],
   },
   studies: {
-    display: true, // set to false to hide this section
-    title: "Studies",
+    display: true,
+    title: "Education",
     institutions: [
-      {
-        name: "University of Jakarta",
-        description: <>Studied software engineering.</>,
-      },
-      {
-        name: "Build the Future",
-        description: <>Studied online marketing and personal branding.</>,
-      },
+      { name: "Mississippi State University", description: <>Master of Science (MS)</> },
+      { name: "Bharathidasan University", description: <>Bachelor of Science (BS)</> },
     ],
   },
   technical: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Technical skills",
     skills: [
-      {
-        title: "Figma",
-        description: <>Able to prototype in Figma with Once UI with unnatural speed.</>,
-        tags: [
-          {
-            name: "Figma",
-            icon: "figma",
-          },
-        ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-          {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-        ],
-      },
-      {
-        title: "Next.js",
-        description: <>Building next gen apps with Next.js + Once UI + Supabase.</>,
-        tags: [
-          {
-            name: "JavaScript",
-            icon: "javascript",
-          },
-          {
-            name: "Next.js",
-            icon: "nextjs",
-          },
-          {
-            name: "Supabase",
-            icon: "supabase",
-          },
-        ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-        ],
-      },
+      { title: "Architecture & Leadership", tags: ["Distributed Systems", "Event-Driven Architecture", "System Design", "Microservices", "Scalability", "High Availability", "Fault Tolerance", "Performance Optimization", "Platform Modernization", "Mentoring", "SDLC Governance"].map((name) => ({ name })) },
+      { title: "Languages & Backend", tags: ["Java", "Scala", "Python", "TypeScript", "JavaScript", "SQL", "Spring Boot", "Spring MVC/JDBC/ORM", "Hibernate", "JPA", "REST APIs"].map((name) => ({ name })) },
+      { title: "Messaging & Streaming", tags: ["Apache Kafka", "Consumer Groups", "Partitioning", "Event Ordering", "Retry Patterns", "Dead-Letter Queues (DLQ)", "Asynchronous Processing"].map((name) => ({ name })) },
+      { title: "Data & Frontend", tags: ["MongoDB", "Oracle", "SQL Server", "PostgreSQL", "MySQL", "Snowflake", "Sybase", "Angular", "AngularJS", "HTML5", "CSS3", "jQuery", "Responsive Web Design"].map((name) => ({ name })) },
+      { title: "Platform & Security", tags: ["Kubernetes", "Docker", "Terraform", "Jenkins", "Maven", "Git", "CI/CD", "Observability", "OAuth 2.0", "JWT", "Authentication", "Authorization", "Enterprise API Integration", "Salesforce REST"].map((name) => ({ name })) },
+      { title: "Testing", tags: ["TDD", "Contract Testing", "JUnit", "Mockito", "Jest", "Cucumber", "Cypress", "End-to-End Testing"].map((name) => ({ name })) },
+      { title: "Financial Technology", tags: ["Trading Systems", "Portfolio Management", "Private Credit", "Valuation", "P&L", "Regulatory Reporting", "CCAR"].map((name) => ({ name })) },
+      { title: "Applied AI", description: <>From independent projects.</>, tags: ["LangGraph", "Multi-agent orchestration", "Ollama", "ComfyUI", "QLoRA", "Unsloth"].map((name) => ({ name })) },
     ],
   },
 };
@@ -341,10 +262,8 @@ const blog: Blog = {
 const work: Work = {
   path: "/work",
   label: "Work",
-  title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
+  title: `Work – ${person.name}`,
+  description: `Selected projects by ${person.name}: options analytics, Windows tooling, local AI pipelines and developer tooling.`,
   // Posts a project lists under `related`, and the card back on each post (features.relatedWriting)
   relatedWriting: {
     title: "Related writing",
@@ -362,7 +281,7 @@ const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
   title: `Photo gallery – ${person.name}`,
-  description: `A photo collection by ${person.name}`,
+  description: "Not used.",
   // Shown by search engines with each photo. year is the photo's year, or the current one
   copyrightNotice: (year) => `© ${year} ${person.name}`,
   // The full-screen viewer a photo opens in. Set display: false to enlarge one photo at a time instead
@@ -383,47 +302,10 @@ const gallery: Gallery = {
       retry: "Try again",
     },
   },
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
   // Thumbnails keep each photo's proportions. Add orientation: "horizontal" or "vertical"
   // to crop one to 16 / 9 or 3 / 4 instead
-  images: [
-    {
-      src: "/images/gallery/horizontal-1.jpg",
-      alt: "image",
-      // Optional: a name and year for search engines
-      title: "Mountains above the clouds",
-      year: "2024",
-    },
-    {
-      src: "/images/gallery/vertical-4.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/horizontal-3.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/vertical-1.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/vertical-2.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/horizontal-2.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/horizontal-4.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/vertical-3.jpg",
-      alt: "image",
-    },
-  ],
+  images: [],
 };
 
 export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer };
+

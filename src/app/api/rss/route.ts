@@ -33,10 +33,10 @@ export async function GET() {
     <language>${person.locale ?? "en"}</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseURL}/api/rss" rel="self" type="application/rss+xml" />
-    <managingEditor>${person.email || "noreply@example.com"} (${person.name})</managingEditor>
-    <webMaster>${person.email || "noreply@example.com"} (${person.name})</webMaster>
+    ${person.email ? `<managingEditor>${person.email} (${person.name})</managingEditor>
+    <webMaster>${person.email} (${person.name})</webMaster>` : ""}
     <image>
-      <url>${baseURL}${person.avatar || "/images/avatar.jpg"}</url>
+      <url>${baseURL}${person.avatar || "/images/avatar.png"}</url>
       <title>${blog.title}</title>
       <link>${baseURL}/labs</link>
     </image>
@@ -51,7 +51,7 @@ export async function GET() {
       <description><![CDATA[${post.metadata.summary}]]></description>
       ${post.metadata.image ? `<enclosure url="${baseURL}${post.metadata.image}" type="image/jpeg" />` : ""}
       ${post.metadata.tag ? `<category>${post.metadata.tag}</category>` : ""}
-      <author>${person.email || "noreply@example.com"} (${person.name})</author>
+      ${person.email ? `<author>${person.email} (${person.name})</author>` : ""}
     </item>`,
       )
       .join("")}

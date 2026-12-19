@@ -18,7 +18,7 @@ import { aesthetics, type AestheticName } from "./aesthetics";
 import { aiSearchBots, aiTrainingBots } from "./aiCrawlers";
 
 // IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL: string = "https://magic-portfolio-demo.vercel.app";
+const baseURL: string = "https://sri-subramanian.vercel.app";
 
 const routes: RoutesConfig = {
   "/": true,
@@ -29,12 +29,12 @@ const routes: RoutesConfig = {
 };
 
 const display: DisplayConfig = {
-  location: true,
-  time: true,
+  location: false,
+  time: false,
   themeSwitcher: true,
   // Shows a picker that lets visitors try every aesthetic. Handy for a demo,
   // usually off on a real portfolio.
-  aestheticSwitcher: true,
+  aestheticSwitcher: false,
   // Slides the header away while scrolling down a page and brings it back on scroll up.
   // Default: false
   hideHeaderOnScroll: false,
@@ -46,11 +46,11 @@ const protectedRoutes: ProtectedRoutesConfig = {};
 
 // The look of the whole site: classic | editorial | swiss | aurora | terminal
 // Each one sets colors, fonts, background and home page layout (see aesthetics.ts).
-const aesthetic: AestheticName = "editorial";
+const aesthetic: AestheticName = "classic";
 
 // Fine-tune the aesthetic: anything set here wins over its choices.
 const styleOverrides: Partial<StyleConfig> = {
-  theme: "system", // dark | light | system
+  theme: "dark", // dark | light | system
   // neutral: "gray", // sand | gray | slate | mint | rose | dusk
   // brand: "cyan", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan
   // accent: "red", // same options as brand
@@ -64,7 +64,12 @@ const styleOverrides: Partial<StyleConfig> = {
 
 // Reorder, remove or swap home page sections. Leave empty to use the aesthetic's own.
 // Example: [{ type: "hero", variant: "split" }, { type: "work", variant: "index" }]
-const homeSections: HomeSection[] = [];
+const homeSections: HomeSection[] = [
+  { type: "hero", variant: "centered" },
+  { type: "work", variant: "index", range: [1, 3] },
+  { type: "posts", variant: "list", range: [1, 4] },
+  { type: "contact" },
+];
 
 const activeAesthetic: Aesthetic = aesthetics[aesthetic];
 
@@ -155,14 +160,14 @@ const sameAs: SameAsConfig = {
 const socialSharing: SocialSharingConfig = {
   display: true,
   platforms: {
-    x: true,
+    x: false,
     linkedin: true,
     facebook: false,
     pinterest: false,
     whatsapp: false,
     reddit: false,
     telegram: false,
-    email: true,
+    email: false,
     copyLink: true,
   },
 };
