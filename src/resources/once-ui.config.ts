@@ -1,4 +1,4 @@
-import {
+import type {
   Aesthetic,
   DataStyleConfig,
   DisplayConfig,
@@ -13,9 +13,9 @@ import {
   SocialSharingConfig,
   StyleConfig,
 } from "@/types";
-import { home, person, social } from "./content";
-import { aesthetics, type AestheticName } from "./aesthetics";
+import { type AestheticName, aesthetics } from "./aesthetics";
 import { aiSearchBots, aiTrainingBots } from "./aiCrawlers";
+import { home, person, social } from "./content";
 
 // IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
 const baseURL: string = "https://sri-subramanian.vercel.app";

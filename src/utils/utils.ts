@@ -1,5 +1,5 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
 
 type Team = {
@@ -111,7 +111,8 @@ export function getPosts(customPath = ["", "", "", ""], { includeDrafts = false 
 export function getSortedPosts(customPath: string[], range?: [number, number?]) {
   const sorted = getPosts(customPath).sort((a, b) => {
     const byOrder =
-      (a.metadata.order ?? Number.POSITIVE_INFINITY) - (b.metadata.order ?? Number.POSITIVE_INFINITY);
+      (a.metadata.order ?? Number.POSITIVE_INFINITY) -
+      (b.metadata.order ?? Number.POSITIVE_INFINITY);
     if (byOrder !== 0 && !Number.isNaN(byOrder)) return byOrder;
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });

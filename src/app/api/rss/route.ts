@@ -33,8 +33,12 @@ export async function GET() {
     <language>${person.locale ?? "en"}</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseURL}/api/rss" rel="self" type="application/rss+xml" />
-    ${person.email ? `<managingEditor>${person.email} (${person.name})</managingEditor>
-    <webMaster>${person.email} (${person.name})</webMaster>` : ""}
+    ${
+      person.email
+        ? `<managingEditor>${person.email} (${person.name})</managingEditor>
+    <webMaster>${person.email} (${person.name})</webMaster>`
+        : ""
+    }
     <image>
       <url>${baseURL}${person.avatar || "/images/avatar.png"}</url>
       <title>${blog.title}</title>
