@@ -165,7 +165,26 @@ const about: About = {
         company: "Arccogni",
         timeframe: "November 2026 - Present",
         role: "Principal Software Engineer",
-        achievements: [],
+        achievements: [
+          <span key="rtt">
+            Building <Link href="/work/realtime-ai-translator">Realtime AI Translator</Link>, a
+            Chrome extension paired with a local engine that transcribes tab audio with
+            faster-whisper and streams translation through Ollama, so any browser tab plays in the
+            listener's language.
+          </span>,
+          <span key="ltx">
+            Designed and built{" "}
+            <Link href="/work/ltx-music-video-builder">LTX Music Video Builder</Link>, a local
+            generative pipeline that turns a prompt or inspiration link into an original song and
+            short film using LTX video models in ComfyUI, an Ollama planner and reviewer, and human
+            review at every stage.
+          </span>,
+          <span key="cmd">
+            Built <Link href="/work/command-ai">Command-AI</Link>, a multimodal orchestration
+            service that routes text, audio, video and vision requests to agents and streams
+            progress back to the UI.
+          </span>,
+        ],
         images: [],
       },
       {

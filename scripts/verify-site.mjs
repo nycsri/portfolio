@@ -15,6 +15,11 @@ const PUBLIC_ALLOW = new Set([
   "public/resume/Srikanth_Subramanian_Resume.pdf",
 ]);
 const LABS_CROSS_LINKS = ["/labs/framelody", "/labs/repo-aegis"];
+const ARCCOGNI_WORK = [
+  "/work/realtime-ai-translator",
+  "/work/ltx-music-video-builder",
+  "/work/command-ai",
+];
 const TEMPLATE_MARKERS = [
   "selene",
   "example@gmail.com",
@@ -170,6 +175,13 @@ for (const path of MUST_200) {
   if (path === "/about")
     for (const link of LABS_CROSS_LINKS)
       if (!text.includes(`href="${link}"`)) fail(`/about does not link to ${link}`);
+  if (path === "/about") {
+    const start = text.indexOf(">Arccogni<");
+    const end = text.indexOf(">Goldman Sachs<");
+    const role = start >= 0 && end > start ? text.slice(start, end) : "";
+    for (const link of ARCCOGNI_WORK)
+      if (!role.includes(`href="${link}"`)) fail(`/about: Arccogni role does not link to ${link}`);
+  }
 }
 
 for (const path of MUST_404) {
