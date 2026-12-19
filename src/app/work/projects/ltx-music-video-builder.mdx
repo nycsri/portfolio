@@ -1,0 +1,20 @@
+---
+title: "LTX Music Video Builder"
+publishedAt: "2026-12-01"
+summary: "A local pipeline that takes a prompt or an inspiration link and produces a song plus a short film, with human review at every stage."
+images: []
+order: 3
+---
+
+> Local project — source not published.
+
+## What it does
+
+- Staged flow: story → lead image → original lyrics → song → scenes, with human review at every stage.
+- LTX-2.3 image-to-video through the official ComfyUI template, MiniMax Music 3 or selectable music backends, and an Ollama planner/reviewer.
+- Audio and Video studio editors: multitrack timelines, trims, fades, mixing and exports that feed the next stage.
+- Provenance and benchmark tooling, cancellable jobs, and bounded parallel generation when GPU sharing is enabled.
+
+## Stack
+
+Python, ComfyUI, LTX video models, FFmpeg, Ollama.

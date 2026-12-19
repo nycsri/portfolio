@@ -1,0 +1,20 @@
+---
+title: "Realtime AI Translator"
+publishedAt: "2026-12-17"
+summary: "Hear any browser tab in your language: a Chrome extension paired with a local speech-recognition and translation engine. In progress (v0.1.0)."
+images: []
+order: 5
+---
+
+> Local project — source not published. In progress (v0.1.0).
+
+## What it does
+
+- A Chrome extension (Manifest V3, Chrome 116+) captures a tab's audio and pairs with a local engine over native messaging; the popup toggles translation, sets the original audio to mute, lower or keep, and shows engine status.
+- The local engine runs audio capture with a stall watchdog → voice-activity segmentation → faster-whisper transcription (fallback chain, hallucination filter, language lock) → streaming Ollama translation with model fallback.
+- A guarded local server (Host, Origin and token checks) exposes OpenAI-compatible transcription and chat endpoints.
+- Captions appear in the console in headless mode, or in an optional PySide6 overlay.
+
+## Stack
+
+Python, faster-whisper, ONNX Runtime, Starlette/Uvicorn, Ollama, TypeScript, Chrome Manifest V3.

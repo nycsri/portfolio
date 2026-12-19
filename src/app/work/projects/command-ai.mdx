@@ -1,0 +1,20 @@
+---
+title: "Command-AI"
+publishedAt: "2026-04-23"
+summary: "A multimodal orchestration service that routes text, audio, video and vision requests to agents and streams progress back to the UI."
+images: []
+order: 6
+---
+
+> Local project — source not published.
+
+## What it does
+
+- A FastAPI orchestrator routes requests to text, audio, video and vision agents.
+- Stores results in Redis and streams progress and events to a React front end over Server-Sent Events.
+- Upload limits, rate limiting, request timeouts and an explicit asynchronous request lifecycle instead of blocking calls.
+- Docker Compose and Kubernetes deployment manifests for local and cluster runs.
+
+## Stack
+
+Python, FastAPI, Redis, React, Vite, Docker, Kubernetes.

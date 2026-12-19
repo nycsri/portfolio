@@ -25,6 +25,8 @@ type Metadata = {
   draft: boolean;
   /** Projects only: slugs of blog posts shown as "Related writing". */
   related: string[];
+  /** Optional position in lists; lower first. Unordered items follow, newest first. */
+  order?: number;
 };
 
 import { notFound } from "next/navigation";
@@ -68,6 +70,7 @@ function readMDXFile(filePath: string) {
     link: data.link || "",
     draft: data.draft === true,
     related: asTextList(data.related),
+    order: typeof data.order === "number" ? data.order : undefined,
   };
 
   return { metadata, content };
@@ -106,10 +109,12 @@ export function getPosts(customPath = ["", "", "", ""], { includeDrafts = false 
 
 /** Posts newest first, optionally cut to `range` (1-based, inclusive): [1, 3] is the newest three. */
 export function getSortedPosts(customPath: string[], range?: [number, number?]) {
-  const sorted = getPosts(customPath).sort(
-    (a, b) =>
-      new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime(),
-  );
+  const sorted = getPosts(customPath).sort((a, b) => {
+    const byOrder =
+      (a.metadata.order ?? Number.POSITIVE_INFINITY) - (b.metadata.order ?? Number.POSITIVE_INFINITY);
+    if (byOrder !== 0 && !Number.isNaN(byOrder)) return byOrder;
+    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+  });
   return range ? sorted.slice(range[0] - 1, range[1] ?? sorted.length) : sorted;
 }
 

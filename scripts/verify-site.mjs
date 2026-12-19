@@ -14,6 +14,7 @@ const TEMPLATE_MARKERS = [
 ];
 const EXPECTED_COUNTS = { work: 6, labs: 4 };
 const ATTRIBUTION = "once-ui.com/products/magic-portfolio";
+const LICENCE = "creativecommons.org/licenses/by-nc/4.0";
 const TEXT_EXT = new Set([".ts", ".tsx", ".mdx", ".md", ".json", ".txt", ".xml", ".svg", ".css", ".scss", ".mjs"]);
 
 const failures = [];
@@ -80,6 +81,7 @@ for (const path of MUST_200) {
     else if (clean.startsWith("https://")) external.add(clean);
   }
   if (path === "/" && !text.includes(ATTRIBUTION)) fail("Once UI attribution link missing from footer");
+  if (path === "/" && !text.includes(LICENCE)) fail("CC BY-NC licence link missing from footer");
 }
 
 for (const path of MUST_404) {

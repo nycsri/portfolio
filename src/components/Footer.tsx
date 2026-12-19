@@ -130,8 +130,10 @@ export const Footer = () => {
           </Text>
           <Text onBackground="neutral-weak">
             {/* Usage of this template requires attribution. Please don't remove the link to Once UI unless you have a Pro license. */}
-            / Build your portfolio with{" "}
-            <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI</SmartLink>
+            / Built with{" "}
+            <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI Magic Portfolio</SmartLink>{" "}
+            (modified),{" "}
+            <SmartLink href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</SmartLink>
           </Text>
         </Text>
         {!columns && (

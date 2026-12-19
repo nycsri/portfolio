@@ -1,0 +1,19 @@
+---
+title: "Driver Dashboard"
+publishedAt: "2026-11-24"
+summary: "A Spring Boot dashboard that inventories Windows drivers, finds newer versions, and updates them with backup and rollback."
+link: "https://github.com/nycsri/driver-dashboard"
+images: []
+order: 2
+---
+
+## What it does
+
+- Enumerates drivers via WMI, matches them to Windows Update updates by hardware ID, and checks firmware through the OEM's own update tool.
+- Backs up drivers before updating, verifies the result afterwards, and rolls back from the backup.
+- Scans backups with Microsoft Defender; the scan does not block or undo an update.
+- Honest failure states (UNKNOWN rather than "up to date") and a daily scheduled scan, with a use-at-your-own-risk disclaimer because driver and firmware work can break a system.
+
+## Stack
+
+Java, Spring Boot, PowerShell, pnputil.
